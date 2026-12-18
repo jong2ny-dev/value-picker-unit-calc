@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가성비 단가 계산기 | 100g·100ml·1개당 최저가 비교 — 무료 웹툴</title>
+<meta name="description" content="생수·휴지·단백질 등 최대 4개 상품의 가격과 용량을 넣으면 kg↔g, L↔ml, 팩×개수까지 자동 변환해 100g당·100ml당·1개당 최저가와 1위 대비 차이를 바로 계산해 줍니다. 가입·설치 없이 무료.">
+<meta name="keywords" content="단가 계산기, 100g당 가격, 100ml당 가격, 1개당 계산, 최저가 비교, 가성비 계산기, 생수 단가, 휴지 단가, 프로틴 단가, 무료 웹툴">
+<meta name="robots" content="index,follow">
+<meta name="author" content="가성비 매거진 (@value_picker_)">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="canonical" href="https://value-picker-unit-calc.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="가성비 단가 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="가성비 단가 계산기 — 100g·100ml·1개당 최저가 비교">
+<meta property="og:description" content="가격과 용량만 넣으면 kg↔g, L↔ml, 팩×개수를 자동 변환해 진짜 최저가 1위와 차이까지 한 번에. 최대 4개 상품 비교, 무료.">
+<meta property="og:url" content="https://value-picker-unit-calc.vercel.app/">
+<meta property="og:image" content="https://value-picker-unit-calc.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="가성비 단가 계산기 — 100g당·100ml당·1개당 최저가 비교">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가성비 단가 계산기 — 100g·100ml·1개당 최저가 비교">
+<meta name="twitter:description" content="가격과 용량만 넣으면 진짜 최저가 1위와 차이까지 자동 계산. 최대 4개 상품 비교, 무료.">
+<meta name="twitter:image" content="https://value-picker-unit-calc.vercel.app/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "가성비 단가 계산기",
+  "url": "https://value-picker-unit-calc.vercel.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "최대 4개 상품의 가격과 용량을 입력하면 kg↔g, L↔ml, 팩×개수를 자동 변환해 100g당·100ml당·1개당 최저가와 1위 대비 차이를 계산하는 무료 웹툴.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "가성비 매거진", "sameAs": "https://www.threads.com/@value_picker_" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="가성비 단가 계산기 홈으로">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">가성비 단가 계산기</span>
+    </a>
+    <a class="head-link" href="https://www.threads.com/@value_picker_" target="_blank" rel="noopener noreferrer"><span class="hide-sm">쓰레드 </span>@value_picker_ <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> 무료 웹툴 1호 · 설치·가입 없음</p>
+    <h1>100g당 · 100ml당 · 1개당<br><span class="hl">진짜 최저가</span> 찾기</h1>
+    <p class="hero-sub">가격과 용량만 넣으면 <strong>kg↔g, L↔ml, 팩×개수</strong>를 자동 변환해서<br class="pc-only"> 최저가 1위와 차이까지 한 번에 계산해 드려요.</p>
+  </section>
+
+  <section class="presets" aria-label="빠른 예시">
+    <span class="presets-label">빠른 예시</span>
+    <div class="preset-btns">
+      <button type="button" class="chip" data-preset="water"><span aria-hidden="true">💧</span> 생수 비교</button>
+      <button type="button" class="chip" data-preset="tissue"><span aria-hidden="true">🧻</span> 휴지 비교</button>
+      <button type="button" class="chip" data-preset="protein"><span aria-hidden="true">🥛</span> 단백질 비교</button>
+      <button type="button" class="chip ghost" id="clearBtn"><span aria-hidden="true">✕</span> 비우기</button>
+    </div>
+  </section>
+
+  <!-- 광고·제휴 링크 자리 (상단) : 애드센스 스크립트나 제휴 배너를 넣을 위치 -->
+  <aside class="ad-slot" data-ad-slot="unit-calc-top" aria-label="광고·제휴 링크 영역 (준비 중)">
+    <span class="ad-tag">AD</span>
+    <span class="ad-text">광고·제휴 링크 자리 (예정)</span>
+  </aside>
+
+  <section class="products" aria-label="비교할 상품 목록">
+    <div class="products-head">
+      <h2>비교할 상품 <small>최대 4개</small></h2>
+      <button type="button" class="add-btn" id="addBtn"><span aria-hidden="true">＋</span> 상품 추가</button>
+    </div>
+    <div id="cards" class="cards"></div>
+    <p class="unit-hint">💡 질량(g·kg)끼리, 부피(ml·L)끼리, 개수(개·매·롤·포)끼리 비교해요. 단위가 다르면 자동으로 따로 묶어서 비교합니다.</p>
+  </section>
+
+  <section class="summary" id="summary" aria-live="polite" aria-label="비교 결과">
+    <div class="summary-head">
+      <h2>이번 비교 결과</h2>
+      <button type="button" class="copy-btn" id="copyBtn"><span aria-hidden="true">📋</span> 결과 복사</button>
+    </div>
+    <div id="summaryBody"></div>
+  </section>
+
+  <!-- 광고·제휴 링크 자리 (하단) : 애드센스 반응형 광고 / 쿠팡·네이버 쇼핑 커넥트 링크를 붙일 위치 -->
+  <aside class="ad-slot ad-slot-lg" data-ad-slot="unit-calc-bottom" aria-label="광고·제휴 링크 영역 (준비 중)">
+    <span class="ad-tag">AD</span>
+    <span class="ad-text">광고·제휴 링크 자리 (예정)</span>
+    <span class="ad-sub">이 자리에 애드센스 광고나 제휴 상품 링크가 들어갑니다.</span>
+  </aside>
+
+  <section class="tips" aria-label="단가 계산 팁">
+    <h2>이렇게 계산했어요</h2>
+    <div class="tip-grid">
+      <div class="tip">
+        <span class="tip-ico" aria-hidden="true">⚖️</span>
+        <h3>단위 자동 변환</h3>
+        <p>2 kg과 500 g을 같은 기준으로 바꿔서 <strong>100g당 가격</strong>으로 비교해요.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-ico" aria-hidden="true">📦</span>
+        <h3>팩·묶음 곱하기</h3>
+        <p>2 L × 6입처럼 묶음이면 묶음 수를 넣어 총용량(12 L)으로 계산해요.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-ico" aria-hidden="true">🏆</span>
+        <h3>1위와의 차이 확인</h3>
+        <p>최저가 1위 대비 <strong>몇 %·몇 원</strong> 비싼지 바로 보여줘요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-label="자주 묻는 질문">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>생수·휴지·단백질 말고 다른 상품도 비교할 수 있나요?</summary>
+      <p>네. 세제(ml·L), 쌀·고기·사료(g·kg), 물티슈·커피캡슐·화장지(개·매·롤·포) 등 무엇이든 가격과 용량만 넣으면 됩니다. 최대 4개까지 한 번에 비교할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>단위가 서로 다르면 어떻게 되나요?</summary>
+      <p>g·kg은 질량으로, ml·L은 부피로, 개·매·롤·포는 개수로 각각 묶어서 따로 최저가를 계산합니다. g과 ml처럼 서로 다른 기준은 억지로 비교하지 않아요.</p>
+    </details>
+    <details>
+      <summary>입력한 값이 저장되나요?</summary>
+      <p>입력값은 이 브라우저에만 저장되고 어디에도 전송되지 않아요. 결과 복사 버튼으로 비교표를 그대로 복사해 메모나 단톡방에 붙일 수 있습니다.</p>
+    </details>
+  </section>
+
+  <footer class="site-foot">
+    <p>가성비 단가 계산기 — <strong>가성비 매거진</strong>이 만든 무료 웹툴</p>
+    <p class="foot-links"><a href="https://www.threads.com/@value_picker_" target="_blank" rel="noopener noreferrer">Threads @value_picker_ ↗</a></p>
+    <p class="foot-note">가격은 직접 입력한 값 기준이며 실제 판매가·배송비·쿠폰은 다를 수 있어요.</p>
+  </footer>
+
+</main>
+
+<a class="bottom-banner" href="https://www.threads.com/@value_picker_" target="_blank" rel="noopener noreferrer" aria-label="더 많은 가성비 비교는 쓰레드 value_picker_ 에서 보기">
+  <span class="banner-emoji" aria-hidden="true">🧵</span>
+  <span class="banner-text">
+    <strong>더 많은 가성비 비교는?</strong>
+    <small>가성비 매거진 @value_picker_ 쓰레드에서</small>
+  </span>
+  <span class="banner-cta">보러가기 <span aria-hidden="true">↗</span></span>
+</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
