@@ -75,11 +75,18 @@
     </div>
   </section>
 
-  <!-- 광고·제휴 링크 자리 (상단) : 애드센스 스크립트나 제휴 배너를 넣을 위치 -->
-  <aside class="ad-slot" data-ad-slot="unit-calc-top" aria-label="광고·제휴 링크 영역 (준비 중)">
-    <span class="ad-tag">AD</span>
-    <span class="ad-text">광고·제휴 링크 자리 (예정)</span>
-  </aside>
+  <!-- [상단 제휴 배너] 인포크링크 @value_picker 로 연결. 나중에 AdSense로 바꾸려면 이 <a class="promo-banner"> 블록을 통째로 지우고 이 자리에 애드센스 광고 단위 코드를 넣으면 됩니다. (data-ad-slot="unit-calc-top") -->
+  <a class="promo-banner" data-ad-slot="unit-calc-top" href="https://link.inpock.co.kr/value_picker" target="_blank" rel="noopener noreferrer">
+    <span class="promo-ico" aria-hidden="true">🔥</span>
+    <span class="promo-body">
+      <span class="promo-title-row">
+        <strong class="promo-title">이번 주 가성비 랭킹</strong>
+        <span class="promo-tag">제휴 링크</span>
+      </span>
+      <span class="promo-sub">생수·휴지·생활꿀템 최저가 모음 보러가기</span>
+    </span>
+    <span class="promo-arrow" aria-hidden="true">↗</span>
+  </a>
 
   <section class="products" aria-label="비교할 상품 목록">
     <div class="products-head">
@@ -98,12 +105,18 @@
     <div id="summaryBody"></div>
   </section>
 
-  <!-- 광고·제휴 링크 자리 (하단) : 애드센스 반응형 광고 / 쿠팡·네이버 쇼핑 커넥트 링크를 붙일 위치 -->
-  <aside class="ad-slot ad-slot-lg" data-ad-slot="unit-calc-bottom" aria-label="광고·제휴 링크 영역 (준비 중)">
-    <span class="ad-tag">AD</span>
-    <span class="ad-text">광고·제휴 링크 자리 (예정)</span>
-    <span class="ad-sub">이 자리에 애드센스 광고나 제휴 상품 링크가 들어갑니다.</span>
-  </aside>
+  <!-- [하단 제휴 배너] 인포크링크 @value_picker 로 연결. 나중에 AdSense 반응형 광고로 바꾸려면 이 <a class="promo-banner"> 블록을 통째로 지우고 이 자리에 애드센스 광고 코드를 넣으면 됩니다. (data-ad-slot="unit-calc-bottom") -->
+  <a class="promo-banner promo-banner-bottom" data-ad-slot="unit-calc-bottom" href="https://link.inpock.co.kr/value_picker" target="_blank" rel="noopener noreferrer">
+    <span class="promo-ico promo-ico-cart" aria-hidden="true">🛒</span>
+    <span class="promo-body">
+      <span class="promo-title-row">
+        <strong class="promo-title">비교 끝났다면?</strong>
+        <span class="promo-tag">제휴 링크</span>
+      </span>
+      <span class="promo-sub">가성비 매거진(@value_picker_) 검증 링크 모음</span>
+    </span>
+    <span class="promo-arrow" aria-hidden="true">↗</span>
+  </a>
 
   <section class="tips" aria-label="단가 계산 팁">
     <h2>이렇게 계산했어요</h2>
